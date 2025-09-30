@@ -15,7 +15,6 @@ use Hyperf\Coroutine\Parallel;
 
 class IndexController extends AbstractController
 {
-
     public function index()
     {
         $userId = $this->request->header('id');
