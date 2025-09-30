@@ -11,8 +11,6 @@ declare(strict_types=1);
  */
 namespace App\Controller;
 
-use Hyperf\Coroutine\Parallel;
-
 class IndexController extends AbstractController
 {
 
@@ -20,31 +18,17 @@ class IndexController extends AbstractController
     {
         $userId = $this->request->header('id');
 
-        $parallel = new Parallel();
+        $userData = json_decode(
+            file_get_contents("https://642f83b9b289b1dec4b45cf1.mockapi.io/api/v1/users/{$userId}"), true
+        );
 
-        $parallel->add(function () use ($userId) {
-            return json_decode(
-                file_get_contents("https://642f83b9b289b1dec4b45cf1.mockapi.io/api/v1/users/{$userId}"), true
-            );
-        }, 'userData');
+        $emailData = json_decode(
+            file_get_contents("https://642f83b9b289b1dec4b45cf1.mockapi.io/api/v1/emails/{$userId}"), true
+        );
 
-        $parallel->add(function () use ($userId) {
-            return json_decode(
-                file_get_contents("https://642f83b9b289b1dec4b45cf1.mockapi.io/api/v1/emails/{$userId}"), true
-            );
-        }, 'emailData');
-
-        $parallel->add(function() use ($userId) {
-            return json_decode(
-                file_get_contents("https://642f83b9b289b1dec4b45cf1.mockapi.io/api/v1/transactions/{$userId}"), true
-            );
-        }, 'transactionData');
-
-        $result = $parallel->wait();
-
-        $userData = $result['userData'];
-        $emailData = $result['emailData'];
-        $transactionsData = $result['transactionData'];
+        $transactionsData = json_decode(
+            file_get_contents("https://642f83b9b289b1dec4b45cf1.mockapi.io/api/v1/transactions/{$userId}"), true
+        );
 
         return [
             'name' => $userData['first_name'] . ' ' . $userData['last_name'],
