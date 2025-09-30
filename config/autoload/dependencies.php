@@ -11,7 +11,4 @@ declare(strict_types=1);
  */
 
 return [
-    \App\Domain\Repository\AssignedPokemonRepositoryInterface::class => \App\Infrastructure\Repository\AssignedPokemonRepository::class,
-    \App\Domain\Repository\UserRepositoryInterface::class => \App\Infrastructure\Repository\UserRepository::class,
-    \App\Domain\Repository\PokemonRepositoryInterface::class => \App\Infrastructure\Repository\PokemonRepository::class,
 ];

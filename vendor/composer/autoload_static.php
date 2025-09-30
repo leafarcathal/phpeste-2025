@@ -234,8 +234,8 @@ class ComposerStaticInitb94716b0866d2ab373b7287ead798121
         ),
         'Psr\\Http\\Server\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-server-handler/src',
-            1 => __DIR__ . '/..' . '/psr/http-server-middleware/src',
+            0 => __DIR__ . '/..' . '/psr/http-server-middleware/src',
+            1 => __DIR__ . '/..' . '/psr/http-server-handler/src',
         ),
         'Psr\\Http\\Message\\' => 
         array (
@@ -513,20 +513,6 @@ class ComposerStaticInitb94716b0866d2ab373b7287ead798121
     public static $classMap = array (
         'App\\Controller\\AbstractController' => __DIR__ . '/../..' . '/app/Controller/AbstractController.php',
         'App\\Controller\\IndexController' => __DIR__ . '/../..' . '/app/Controller/IndexController.php',
-        'App\\Domain\\Entity\\AssignedPokemon' => __DIR__ . '/../..' . '/app/Domain/Entity/AssignedPokemon.php',
-        'App\\Domain\\Entity\\Pokemon' => __DIR__ . '/../..' . '/app/Domain/Entity/Pokemon.php',
-        'App\\Domain\\Entity\\User' => __DIR__ . '/../..' . '/app/Domain/Entity/User.php',
-        'App\\Domain\\Repository\\AssignedPokemonRepositoryInterface' => __DIR__ . '/../..' . '/app/Domain/Repository/AssignedPokemonRepositoryInterface.php',
-        'App\\Domain\\Repository\\PokemonRepositoryInterface' => __DIR__ . '/../..' . '/app/Domain/Repository/PokemonRepositoryInterface.php',
-        'App\\Domain\\Repository\\UserRepositoryInterface' => __DIR__ . '/../..' . '/app/Domain/Repository/UserRepositoryInterface.php',
-        'App\\Domain\\ValueObject\\Pokemon\\PokemonId' => __DIR__ . '/../..' . '/app/Domain/ValueObject/Pokemon/PokemonId.php',
-        'App\\Domain\\ValueObject\\Pokemon\\PokemonName' => __DIR__ . '/../..' . '/app/Domain/ValueObject/Pokemon/PokemonName.php',
-        'App\\Domain\\ValueObject\\Pokemon\\PokemonSprite' => __DIR__ . '/../..' . '/app/Domain/ValueObject/Pokemon/PokemonSprite.php',
-        'App\\Domain\\ValueObject\\Shared\\IntValueObject' => __DIR__ . '/../..' . '/app/Domain/ValueObject/Shared/IntValueObject.php',
-        'App\\Domain\\ValueObject\\User\\UserEmail' => __DIR__ . '/../..' . '/app/Domain/ValueObject/User/UserEmail.php',
-        'App\\Domain\\ValueObject\\User\\UserId' => __DIR__ . '/../..' . '/app/Domain/ValueObject/User/UserId.php',
-        'App\\Domain\\ValueObject\\User\\UserName' => __DIR__ . '/../..' . '/app/Domain/ValueObject/User/UserName.php',
-        'App\\Exception\\Handler\\AppExceptionHandler' => __DIR__ . '/../..' . '/app/Exception/Handler/AppExceptionHandler.php',
         'App\\Listener\\DbQueryExecutedListener' => __DIR__ . '/../..' . '/app/Listener/DbQueryExecutedListener.php',
         'App\\Listener\\ResumeExitCoordinatorListener' => __DIR__ . '/../..' . '/app/Listener/ResumeExitCoordinatorListener.php',
         'App\\Model\\Model' => __DIR__ . '/../..' . '/app/Model/Model.php',
