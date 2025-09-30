@@ -18,6 +18,10 @@ ENV TIMEZONE=${timezone:-"America/Sao_Paulo"} \
     APP_ENV=prod \
     SCAN_CACHEABLE=(true)
 
+RUN apk add --no-cache $PHPIZE_DEPS \
+&& pecl8 install decimal \
+&& echo "extension=decimal.so" > /etc/php82/conf.d/decimal.ini
+
 # update
 RUN set -ex \
     # show php version and extensions
@@ -25,7 +29,7 @@ RUN set -ex \
     && php -m \
     && php --ri swoole \
     #  ---------- some config ----------
-    && cd /etc/php83 \
+    && cd /etc/php82 \
     # - config PHP
     && { \
         echo "upload_max_filesize=128M"; \

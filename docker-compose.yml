@@ -2,7 +2,7 @@ version: '3.5'
 services:
 
   hyperf-skeleton:
-    container_name: phppeste-2025
+    container_name: phpeste-2025
     image: hyperf/hyperf:8.3-alpine-v3.19-swoole
     working_dir: /app
     entrypoint: [ "php", "bin/hyperf.php", "server:watch" ]
